@@ -1,0 +1,19 @@
+name: Slack Notification on Push & PR
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Slack Notification
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+          --data "{\"text\":\"🚀 *GitHub Event:* \`${{ github.event_name }}\` in *${{ github.repository }}* by *${{ github.actor }}* (Branch: \`${{ github.ref_name }}\`)\"}" \
+          "$SLACK_WEBHOOK_URL"
